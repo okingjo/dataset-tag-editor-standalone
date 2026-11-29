@@ -222,11 +222,12 @@ class TagFilterUI:
             )
         
         
-        # Selected tags that are currently visible. Intersecting with the
-        # filtered list reuses the same prefix/suffix/regex rules as the
-        # display; a literal substring here broke "Select visible tags"
-        # whenever "Use regex" was enabled.
-        tags_in_filter = self.filter.tags & tags
+        # Always keep the selected tags visible (pinned at the top) so they
+        # can be reviewed and unchecked. Intersecting with the filtered list
+        # here hid checked tags that the filter itself removed from the
+        # display -- notably a checked Negative filter tag: its images are
+        # excluded, so the tag vanished and could not be unchecked.
+        tags_in_filter = self.filter.tags
         
         tags -= tags_in_filter
 
